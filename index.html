@@ -2,80 +2,87 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بريد مؤقت عربي — VIZORA</title>
-<meta name="description" content="بريد إلكتروني مؤقت مجاني: عنوان فوري وصندوق وارد عربي، بدون تسجيل.">
-<style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#16202b;--muted:#5f6b7a;--accent:#1b5f8a;--accent2:#124764;--line:#e2e8f0;--ok:#1a7f5a;--bad:#b23a2a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-.wrap{max-width:820px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:1.45rem;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.addr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.addr input{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:1.05rem;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#f8fafc}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;background:var(--accent);color:#fff}
-button.ghost{background:#eef2f7;color:var(--ink)}
-button.danger{background:#fdece8;color:var(--bad)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.status{font-size:.86rem;color:var(--muted);margin-inline-start:auto}
-.privacy{background:#fff7e6;border:1px solid #f0d9a8;color:#7a5310;border-radius:10px;padding:10px 14px;font-size:.9rem}
-.msg{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer}
-.msg:last-child{border-bottom:0}
-.msg:hover{background:#f8fafc}
-.msg .from{font-weight:600}
-.msg .subj{color:var(--ink)}
-.msg .time{color:var(--muted);font-size:.82rem;white-space:nowrap}
-.empty{color:var(--muted);text-align:center;padding:22px 0}
-.viewer{position:fixed;inset:0;background:rgba(12,20,30,.55);display:none;padding:16px;z-index:50}
-.viewer.on{display:flex;align-items:center;justify-content:center}
-.sheet{background:#fff;border-radius:14px;width:100%;max-width:760px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
-.sheet header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.sheet h2{font-size:1rem;margin:0}
-.sheet .body{overflow:auto;padding:0}
-.sheet iframe{width:100%;height:60vh;border:0;background:#fff}
-.err{color:var(--bad);font-size:.9rem;margin-top:8px}
-footer{color:var(--muted);font-size:.84rem;text-align:center;padding:18px 0 30px}
-.ad-slot{display:none}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ايميل مؤقت عربي — عنوان بريد فوري وصندوق وارد بدون تسجيل | VIZORA</title>
+<meta name="description" content="بريد مؤقت عربي مجاني: خد عنوان ايميل فوري في ثانية، شوف الرسائل في صندوق وارد عربي، انسخ العنوان، واحذف الصندوق وقت ما تحب. بدون تسجيل وبدون بيانات شخصية.">
+<link rel="canonical" href="https://volex960.github.io/temp-mail-ar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ايميل مؤقت عربي — عنوان بريد فوري بدون تسجيل">
+<meta property="og:description" content="عنوان بريد مؤقت فوري وصندوق وارد عربي، بدون تسجيل. للتفعيلات والرسائل السريعة.">
+<meta property="og:url" content="https://volex960.github.io/temp-mail-ar/">
+<meta name="theme-color" content="#16587f">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316587f'/%3E%3Cpath d='M6 10h20v13H6z' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M6 11l10 8 10-8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"بريد مؤقت عربي","url":"https://volex960.github.io/temp-mail-ar/","applicationCategory":"UtilityApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
+</script>
 </head>
 <body>
 <div class="wrap">
-  <h1>بريد مؤقت عربي</h1>
-  <p class="sub">عنوان بريد جاهز في ثانية، بدون تسجيل — للتفعيلات والرسائل اللي مش عايز بريدك الحقيقي فيها.</p>
+  <div class="top">
+    <a class="brand" href="index.html">VIZORA · بريد مؤقت</a>
+    <nav>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="terms.html">الشروط</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <h1>ايميل مؤقت جاهز في ثانية</h1>
+    <p class="sub">عنوان بريد فوري بدون تسجيل — للتفعيلات والرسائل اللي مش عايز بريدك الحقيقي فيها.</p>
+  </div>
 
   <div class="card">
     <div class="addr">
-      <input id="addr" readonly value="جارٍ تجهيز العنوان…" aria-label="العنوان المؤقت">
+      <input id="addr" readonly value="جارٍ تجهيز العنوان…" aria-label="العنوان المؤقت" dir="ltr">
       <button id="copy">نسخ</button>
     </div>
     <div class="toolbar">
-      <button id="refresh" class="ghost">تحديث الصندوق</button>
+      <button id="refresh" class="ghost">تحديث</button>
       <button id="newaddr" class="ghost">عنوان جديد</button>
-      <button id="del" class="danger">حذف الصندوق</button>
+      <button id="del" class="danger">حذف</button>
       <span class="status" id="status"></span>
+    </div>
+    <div class="life" id="life" hidden>
+      <span>الصندوق بيعيش حوالي ساعة — فاضل <b id="left">—</b></span>
+      <span class="bar"><i id="bar"></i></span>
     </div>
     <p id="err" class="err" hidden></p>
   </div>
 
   <div class="card">
-    <div id="list"><p class="empty">لسه مفيش رسائل. ابعت رسالة على العنوان فوق واضغط «تحديث الصندوق».</p></div>
+    <div id="list"><p class="empty">لسه مفيش رسائل. ابعت رسالة على العنوان فوق واضغط «تحديث».</p></div>
   </div>
 
-  <p class="privacy">خصوصية: الصندوق ده عام ومؤقت. أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد فترة قصيرة من عدم الاستخدام. متستخدمهوش في بنوك أو حسابات مهمة.</p>
+  <p class="privacy">خصوصية: الصندوق ده <b>عام ومؤقت</b>. أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد فترة قصيرة من عدم الاستخدام. متستخدمهوش في بنوك أو حسابات مهمة.</p>
+
+  <section class="faq">
+    <h2 style="font-size:1.1rem;margin:6px 0 2px">أسئلة سريعة</h2>
+    <h3>هل البريد المؤقت مجاني؟</h3>
+    <p>أيوه، مجاني بالكامل وبدون تسجيل. بتفتح الصفحة وتاخد عنوان على طول.</p>
+    <h3>هل ينفع للتفعيلات؟</h3>
+    <p>ينفع لمعظم رسائل التفعيل والتأكيد. بعض المواقع بترفض نطاقات البريد المؤقت.</p>
+    <h3>هل الرسائل بتفضل محفوظة؟</h3>
+    <p>لأ. الصندوق مؤقت وبينتهي بعد حوالي ساعة من آخر استخدام، والرسائل بتتمسح معاه.</p>
+  </section>
+
   <div class="ad-slot" data-slot="bottom"></div>
-  <footer>من <b>VIZORA</b> — الكود على <a href="https://github.com/volex960/temp-mail-ar">GitHub</a> — volex131@gmail.com</footer>
+  <footer>
+    <p>من <b>VIZORA</b> — <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="https://github.com/volex960/temp-mail-ar">الكود</a><br>للتواصل: volex131@gmail.com</p>
+  </footer>
 </div>
 
 <div class="viewer" id="viewer">
   <div class="sheet">
     <header>
       <h2 id="vsubj">رسالة</h2>
-      <button class="ghost" id="close">إغلاق</button>
+      <div style="display:flex;gap:6px">
+        <button class="ghost small" id="showimg">إظهار الصور</button>
+        <button class="ghost small" id="close">إغلاق</button>
+      </div>
     </header>
-    <div class="body"><iframe id="vframe" sandbox="" referrerpolicy="no-referrer" title="محتوى الرسالة"></iframe></div>
+    <div class="meta" id="vmeta"></div>
+    <iframe id="vframe" sandbox="" referrerpolicy="no-referrer" title="محتوى الرسالة"></iframe>
   </div>
 </div>
 <script src="app.js"></script>
