@@ -14,8 +14,8 @@ a{color:var(--accent2)}
 .mailbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.05)}
 .label{margin:0 0 6px;color:var(--muted);font-size:.86rem;font-weight:700}
 .addr{display:flex;gap:8px;align-items:stretch}
-.addr input{flex:1 1 auto;min-width:0;padding:15px 16px;border:2px solid var(--accent);border-radius:12px;font-size:1.08rem;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfdff;color:var(--ink)}
-.addr input:focus{outline:none;border-color:var(--accent2)}
+.addr .value{flex:1 1 auto;min-width:0;padding:13px 14px;border:2px solid var(--accent);border-radius:12px;font-size:1.02rem;line-height:1.45;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fbfdff;color:var(--ink);word-break:break-all;cursor:text}
+.addr .value:focus{outline:none;border-color:var(--accent2)}
 button{cursor:pointer;border:0;border-radius:12px;font:inherit;font-weight:700;padding:13px 18px;min-height:50px;background:var(--accent);color:#fff}
 button:active{background:var(--accent2)}
 button.copy{background:var(--accent);min-width:92px;font-size:1rem}
