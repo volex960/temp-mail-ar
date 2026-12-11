@@ -68,7 +68,7 @@ button:disabled{opacity:.55}
 .legal h2{font-size:1.02rem;margin:18px 0 6px}
 .legal p,.legal li{color:#33404f;font-size:.94rem}
 .ad-slot{display:none}
-@media(min-width:700px){.mrow{grid-template-columns:190px 1fr auto}.mrow .what{grid-column:2}.mrow .when{grid-column:3;grid-row:1}}
+@media(min-width:700px){.mrow{grid-template-columns:240px 1fr auto}.mrow .what{grid-column:2}.mrow .when{grid-column:3;grid-row:1}}
 
 /* الهوية */
 .brand{display:inline-flex;align-items:center;gap:8px;line-height:1}
