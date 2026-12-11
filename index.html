@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ايميل مؤقت عربي — عنوان بريد فوري وصندوق وارد بدون تسجيل | VIZORA</title>
-<meta name="description" content="بريد مؤقت عربي مجاني: خد عنوان ايميل فوري في ثانية، شوف الرسائل في صندوق وارد عربي، انسخ العنوان، واحذف الصندوق وقت ما تحب. بدون تسجيل وبدون بيانات شخصية.">
+<title>ايميل مؤقت عربي — عنوانك المؤقت وصندوق الوارد بدون تسجيل | VIZORA</title>
+<meta name="description" content="بريد مؤقت عربي مجاني: عنوانك المؤقت جاهز في ثانية، صندوق الوارد بيستقبل الرسائل على طول، انسخ العنوان واقرأ الرسائل بدون تسجيل.">
 <link rel="canonical" href="https://volex960.github.io/temp-mail-ar/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ايميل مؤقت عربي — عنوان بريد فوري بدون تسجيل">
-<meta property="og:description" content="عنوان بريد مؤقت فوري وصندوق وارد عربي، بدون تسجيل. للتفعيلات والرسائل السريعة.">
+<meta property="og:title" content="ايميل مؤقت عربي — عنوانك المؤقت في ثانية">
+<meta property="og:description" content="عنوان بريد مؤقت فوري وصندوق وارد عربي، بدون تسجيل.">
 <meta property="og:url" content="https://volex960.github.io/temp-mail-ar/">
 <meta name="theme-color" content="#16587f">
 <link rel="stylesheet" href="style.css">
@@ -18,73 +18,60 @@
 </script>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
+<header class="bar">
+  <div class="bar-in">
     <a class="brand" href="index.html">VIZORA · بريد مؤقت</a>
-    <nav>
-      <a href="privacy.html">الخصوصية</a>
-      <a href="terms.html">الشروط</a>
-    </nav>
+    <nav><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></nav>
   </div>
+</header>
 
-  <div class="hero">
-    <h1>ايميل مؤقت جاهز في ثانية</h1>
-    <p class="sub">عنوان بريد فوري بدون تسجيل — للتفعيلات والرسائل اللي مش عايز بريدك الحقيقي فيها.</p>
-  </div>
-
-  <div class="card">
+<main class="wrap">
+  <section class="mailbox" aria-label="عنوانك المؤقت">
+    <p class="label">عنوانك المؤقت</p>
     <div class="addr">
-      <input id="addr" readonly value="جارٍ تجهيز العنوان…" aria-label="العنوان المؤقت" dir="ltr">
-      <button id="copy">نسخ</button>
+      <input id="addr" readonly value="جارٍ التجهيز…" aria-label="عنوانك المؤقت" dir="ltr" autocomplete="off" spellcheck="false">
+      <button id="copy" class="copy" type="button">نسخ</button>
     </div>
-    <div class="toolbar">
-      <button id="refresh" class="ghost">تحديث</button>
-      <button id="newaddr" class="ghost">عنوان جديد</button>
-      <button id="del" class="danger">حذف</button>
-      <span class="status" id="status"></span>
+    <div class="row">
+      <button id="refresh" class="ghost" type="button">تحديث</button>
+      <button id="newaddr" class="ghost" type="button">عنوان جديد</button>
+      <button id="del" class="danger" type="button">حذف</button>
+      <span class="countdown" id="countdown" hidden>تنتهي بعد <b id="left">—</b></span>
     </div>
-    <div class="life" id="life" hidden>
-      <span>الصندوق بيعيش حوالي ساعة — فاضل <b id="left">—</b></span>
-      <span class="bar"><i id="bar"></i></span>
-    </div>
-    <p id="err" class="err" hidden></p>
-  </div>
+    <p class="status" id="status"></p>
+    <p class="err" id="err" hidden></p>
+  </section>
 
-  <div class="card">
-    <div id="list"><p class="empty">لسه مفيش رسائل. ابعت رسالة على العنوان فوق واضغط «تحديث».</p></div>
-  </div>
+  <section class="inbox" aria-label="صندوق الوارد">
+    <div class="inbox-head">
+      <h1>صندوق الوارد</h1>
+      <span class="badge" id="badge">0</span>
+      <span class="auto" id="auto">تحديث تلقائي</span>
+    </div>
+    <div id="list" class="list">
+      <p class="empty">لا توجد رسائل بعد — أي رسالة جديدة على عنوانك هتظهر هنا على طول.</p>
+    </div>
+  </section>
 
-  <p class="privacy">خصوصية: الصندوق ده <b>عام ومؤقت</b>. أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد فترة قصيرة من عدم الاستخدام. متستخدمهوش في بنوك أو حسابات مهمة.</p>
+  <p class="privacy">خصوصية: الصندوق ده <b>عام ومؤقت</b> — أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد حوالي ساعة من عدم الاستخدام. متستخدمهوش في بنوك أو حسابات مهمة.</p>
 
   <section class="faq">
-    <h2 style="font-size:1.1rem;margin:6px 0 2px">أسئلة سريعة</h2>
-    <h3>هل البريد المؤقت مجاني؟</h3>
-    <p>أيوه، مجاني بالكامل وبدون تسجيل. بتفتح الصفحة وتاخد عنوان على طول.</p>
+    <h2>أسئلة سريعة</h2>
+    <h3>هل الخدمة مجانية؟</h3>
+    <p>أيوه، مجانية بالكامل وبدون تسجيل. العنوان بيظهر لوحده أول ما تفتح الصفحة.</p>
     <h3>هل ينفع للتفعيلات؟</h3>
-    <p>ينفع لمعظم رسائل التفعيل والتأكيد. بعض المواقع بترفض نطاقات البريد المؤقت.</p>
+    <p>ينفع لمعظم رسائل التفعيل. بعض المواقع بترفض نطاقات البريد المؤقت.</p>
     <h3>هل الرسائل بتفضل محفوظة؟</h3>
-    <p>لأ. الصندوق مؤقت وبينتهي بعد حوالي ساعة من آخر استخدام، والرسائل بتتمسح معاه.</p>
+    <p>لأ. الصندوق مؤقت وبينتهي بعد حوالي ساعة من آخر استخدام.</p>
   </section>
 
   <div class="ad-slot" data-slot="bottom"></div>
-  <footer>
-    <p>من <b>VIZORA</b> — <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="https://github.com/volex960/temp-mail-ar">الكود</a><br>للتواصل: volex131@gmail.com</p>
-  </footer>
-</div>
+</main>
 
-<div class="viewer" id="viewer">
-  <div class="sheet">
-    <header>
-      <h2 id="vsubj">رسالة</h2>
-      <div style="display:flex;gap:6px">
-        <button class="ghost small" id="showimg">إظهار الصور</button>
-        <button class="ghost small" id="close">إغلاق</button>
-      </div>
-    </header>
-    <div class="meta" id="vmeta"></div>
-    <iframe id="vframe" sandbox="" referrerpolicy="no-referrer" title="محتوى الرسالة"></iframe>
-  </div>
-</div>
+<footer class="foot">
+  <p>من <b>VIZORA</b> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="https://github.com/volex960/temp-mail-ar">الكود</a><br>للتواصل: volex131@gmail.com</p>
+</footer>
+
 <script src="app.js"></script>
 </body>
 </html>
