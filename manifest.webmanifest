@@ -1,0 +1,15 @@
+{
+  "name": "بريد لحظة — بريد مؤقت عربي",
+  "short_name": "بريد لحظة",
+  "description": "ايميل مؤقت عربي: عنوانك المؤقت وصندوق الوارد بدون تسجيل.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/temp-mail-ar/",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#16587f",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
