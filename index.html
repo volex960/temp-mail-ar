@@ -7,76 +7,88 @@
 <meta name="description" content="بريد لحظة: ايميل مؤقت عربي مجاني — عنوانك المؤقت جاهز في ثانية، صندوق الوارد بيستقبل الرسائل على طول، بدون تسجيل.">
 <link rel="canonical" href="https://volex960.github.io/temp-mail-ar/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="بريد لحظة — ايميل مؤقت عربي وعنوانك المؤقت في ثانية">
-<meta property="og:description" content="بريد لحظة: ايميل مؤقت عربي مجاني — عنوانك المؤقت جاهز في ثانية، صندوق الوارد بيستقبل الرسائل على طول، بدون تسجيل.">
 <meta property="og:site_name" content="بريد لحظة">
+<meta property="og:title" content="بريد لحظة — ايميل مؤقت عربي وعنوانك المؤقت في ثانية">
+<meta property="og:description" content="عنوان بريد مؤقت فوري وصندوق وارد عربي، بدون تسجيل.">
 <meta property="og:image" content="https://volex960.github.io/temp-mail-ar/icon-512.png">
 <meta property="og:url" content="https://volex960.github.io/temp-mail-ar/">
 <meta name="theme-color" content="#16587f">
-<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"بريد لحظة","url":"https://volex960.github.io/temp-mail-ar/","image":"https://volex960.github.io/temp-mail-ar/icon-512.png","applicationCategory":"UtilityApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}
 </script>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <a class="brand" href="index.html"><img src="logo.svg" alt="بريد لحظة" width="26" height="26"> بريد لحظة</a>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="بريد لحظة" width="24" height="24"> بريد لحظة</a>
     <nav><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a></nav>
-  </div>
-</header>
+  </header>
 
-<main class="wrap">
-  <section class="mailbox" aria-label="عنوانك المؤقت">
-    <p class="label">عنوانك المؤقت</p>
+  <main class="card">
+    <p class="hint">عنوانك المؤقت جاهز</p>
+
     <div class="addr">
-      <div class="value" id="addr" role="textbox" aria-readonly="true" aria-label="عنوانك المؤقت" tabindex="0">جارٍ التجهيز…</div>
-      <button id="copy" class="copy" type="button">نسخ</button>
+      <span class="value" id="addr" role="textbox" aria-readonly="true" aria-label="عنوانك المؤقت" tabindex="0">جارٍ التجهيز…</span>
+      <button class="icon" id="copy" type="button" aria-label="نسخ العنوان" title="نسخ العنوان">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>
+      </button>
     </div>
-    <div class="row">
-      <button id="refresh" class="ghost" type="button">تحديث</button>
-      <button id="newaddr" class="ghost" type="button">عنوان جديد</button>
-      <button id="del" class="danger" type="button">حذف</button>
-      <span class="countdown" id="countdown" hidden>تنتهي بعد <b id="left">—</b></span>
+    <p class="expiry" id="countdown" hidden>تنتهي بعد <b id="left">—</b></p>
+
+    <div class="actions">
+      <button class="mini" id="refresh" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        تحديث
+      </button>
+      <button class="mini" id="newaddr" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        عنوان جديد
+      </button>
+      <button class="mini danger" id="del" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>
+        حذف
+      </button>
     </div>
+
     <p class="status" id="status"></p>
     <p class="err" id="err" hidden></p>
-  </section>
 
-  <section class="inbox" aria-label="صندوق الوارد">
-    <div class="inbox-head">
-      <h1>صندوق الوارد</h1>
-      <span class="badge" id="badge">0</span>
-      <span class="auto" id="auto">تحديث تلقائي</span>
+    <div class="inbox">
+      <div class="inbox-head">
+        <h1>صندوق الوارد</h1>
+        <span class="badge" id="badge">0</span>
+        <span class="auto">تحديث تلقائي</span>
+      </div>
+      <div class="thead"><span>المرسل</span><span>الموضوع</span><span>الوقت</span></div>
+      <div id="list" class="list">
+        <p class="empty">لا توجد رسائل بعد<br><span>أي رسالة جديدة على عنوانك هتظهر هنا</span></p>
+      </div>
     </div>
-    <div id="list" class="list">
-      <p class="empty">لا توجد رسائل بعد — أي رسالة جديدة على عنوانك هتظهر هنا على طول.</p>
-    </div>
-  </section>
 
-  <p class="privacy">خصوصية: الصندوق ده <b>عام ومؤقت</b> — أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد حوالي ساعة من عدم الاستخدام. متستخدمهوش في بنوك أو حسابات مهمة.</p>
+    <p class="note">الصندوق <b>عام ومؤقت</b>: أي حد يعرف العنوان يقدر يقرأ الرسائل، والخدمة بتحذف الصندوق بعد حوالي ساعة. متستخدمهوش في بنوك أو حسابات مهمة.</p>
+  </main>
 
   <section class="faq">
     <h2>أسئلة سريعة</h2>
     <h3>هل الخدمة مجانية؟</h3>
-    <p>أيوه، مجانية بالكامل وبدون تسجيل. العنوان بيظهر لوحده أول ما تفتح الصفحة.</p>
+    <p>أيوه، مجانية بالكامل وبدون تسجيل — العنوان بيظهر لوحده أول ما تفتح الصفحة.</p>
     <h3>هل ينفع للتفعيلات؟</h3>
     <p>ينفع لمعظم رسائل التفعيل. بعض المواقع بترفض نطاقات البريد المؤقت.</p>
     <h3>هل الرسائل بتفضل محفوظة؟</h3>
-    <p>لأ. الصندوق مؤقت وبينتهي بعد حوالي ساعة من آخر استخدام.</p>
+    <p>لأ — الصندوق مؤقت وبينتهي بعد حوالي ساعة من آخر استخدام.</p>
   </section>
 
   <div class="ad-slot" data-slot="bottom"></div>
-</main>
 
-<footer class="foot">
-  <p>بريد لحظة — <b>Bareed Lahza</b> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="https://github.com/volex960/temp-mail-ar">الكود</a><br>للتواصل: volex131@gmail.com</p>
-</footer>
-
-<script src="app.js?v=6"></script>
+  <footer class="foot">
+    <p>بريد لحظة — <b>Bareed Lahza</b> · <a href="privacy.html">الخصوصية</a> · <a href="terms.html">الشروط</a> · <a href="https://github.com/volex960/temp-mail-ar">الكود</a><br>للتواصل: volex131@gmail.com</p>
+  </footer>
+</div>
+<script src="app.js?v=8"></script>
 </body>
 </html>
