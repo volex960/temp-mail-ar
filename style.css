@@ -44,7 +44,7 @@ button.mini svg{flex:0 0 auto}
 .inbox-head h1{font-size:.92rem;margin:0;font-weight:800}
 .badge{background:var(--soft);color:var(--accent2);border-radius:99px;padding:0 7px;font-size:.75rem;font-weight:700;line-height:1.6}
 .auto{margin-inline-start:auto;font-size:.72rem;color:var(--muted)}
-.thead{display:none;grid-template-columns:1.1fr 1.6fr auto;gap:8px;padding:8px 6px 4px;font-size:.72rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.thead{display:none;grid-template-columns:1.45fr 1.3fr 62px;gap:8px;padding:8px 6px 4px;font-size:.72rem;color:var(--muted);border-bottom:1px solid var(--line)}
 .list{margin-top:2px}
 .empty{color:var(--muted);text-align:center;padding:22px 8px;margin:0;font-size:.86rem;line-height:1.8}
 .empty span{font-size:.78rem;opacity:.85}
@@ -96,7 +96,9 @@ button.mini svg{flex:0 0 auto}
   button.mini{flex:1 1 0;padding:10px 14px;font-size:.86rem}
   .inbox-head h1{font-size:1rem}
   .thead{display:grid}
-  .mrow{grid-template-columns:1.1fr 1.6fr auto;gap:8px;padding:11px 6px}
+  .mrow{grid-template-columns:1.45fr 1.3fr 62px;gap:8px;padding:11px 6px}
+  .mrow .who{font-size:.8rem}
+  .mrow .what{font-size:.82rem}
   .mrow .what{grid-column:2}
   .mrow .when{grid-column:3;grid-row:1}
   .faq h2{font-size:1rem}
