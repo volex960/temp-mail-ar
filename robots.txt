@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /app.js
+
+Sitemap: https://volex960.github.io/temp-mail-ar/sitemap.xml
