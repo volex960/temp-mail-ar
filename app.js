@@ -22,7 +22,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ sid: state.sid, addr: state.addr, born: state.born })); } catch (e) {} }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
 
-  function paint() { $('addr').value = state.addr || ''; }
+  function paint() { $('addr').textContent = state.addr || 'جارٍ التجهيز…'; }
 
   function tick() {
     if (!state.born) { $('countdown').hidden = true; return; }
@@ -138,21 +138,21 @@
     api({ f: 'forget_me', sid_token: state.sid }).then(function () {
       state.sid = null; state.addr = null; state.born = 0; state.messages = []; state.open = null;
       try { localStorage.removeItem(KEY); } catch (e) {}
-      $('addr').value = ''; tick(); render([]); setStatus('اتحذف — اضغط «عنوان جديد» لو محتاج واحد تاني.');
+      $('addr').textContent = '—'; tick(); render([]); setStatus('اتحذف — اضغط «عنوان جديد» لو محتاج واحد تاني.');
     }).catch(function (e) { setStatus(''); showErr('الحذف فشل (' + e.message + ').'); });
   }
 
   function copy() {
-    var v = $('addr').value;
+    var v = (state.addr || '').trim();
     if (!v) return;
     function done() { setStatus('تم نسخ العنوان ✓'); setTimeout(function () { setStatus(''); }, 1800); }
-    function fallback() { $('addr').select(); try { document.execCommand('copy'); } catch (e) {} done(); }
+    function fallback() { try { var r = document.createRange(); r.selectNodeContents($('addr')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); document.execCommand('copy'); } catch (e) {} done(); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback);
     else fallback();
   }
 
   $('copy').addEventListener('click', copy);
-  $('addr').addEventListener('click', function () { this.select(); });
+  $('addr').addEventListener('click', function () { try { var r = document.createRange(); r.selectNodeContents(this); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} });
   $('refresh').addEventListener('click', function () { refresh(false); });
   $('newaddr').addEventListener('click', newAddress);
   $('del').addEventListener('click', deleteBox);
